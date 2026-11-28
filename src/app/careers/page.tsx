@@ -5,13 +5,14 @@ import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 import { vacancy, careerBenefits, careerValues, careerSteps } from "@/data/careers";
 import { VacancyCard } from "@/components/VacancyCard";
+import { RecruitmentPoster } from "@/components/RecruitmentPoster";
 import { StripeColumns, RuleColumns } from "@/components/CareersBlocks";
 import { Reveal } from "@/components/Reveal";
 
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Build your practice at AST Law Firm — Ahmed Sabir Tanoli. Current vacancy: Office Clerk / Legal Office Assistant, Islamabad. Chambers in Islamabad, Abbottabad and Karachi.",
+    "Build your practice at AST Law Firm — Ahmed Sabir Tanoli. Recruitment Campaign 2026/27: Female Associates, Male Associates, and Female Office Administrator. Chambers in Islamabad, Abbottabad and Karachi.",
   alternates: { canonical: "/careers" },
 };
 
@@ -52,7 +53,7 @@ export default function CareersPage() {
               href="#open-roles"
               className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#06231B] text-[#F7F5EF] hover:bg-[#0A3328] text-[0.68rem] uppercase tracking-[0.18em] font-semibold transition-colors"
             >
-              View vacancy
+              View vacancies
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
             <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-[#EFECE3] border border-[rgba(17,17,16,0.12)] text-xs text-[#111110]">
@@ -80,24 +81,34 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Open vacancy */}
+      {/* Open vacancies */}
       <section id="open-roles" className="py-20 sm:py-28 border-b border-[rgba(17,17,16,0.10)] bg-[#F5F2EB] scroll-mt-24">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 space-y-12">
           <Reveal className="max-w-3xl space-y-3">
             <div className="flex items-center gap-2.5">
               <span className="w-4 h-[1px] bg-[#8B7355]" />
               <span className="text-[0.62rem] tracking-[0.3em] uppercase text-[#8B7355] font-semibold">Opportunities</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl text-[#111110] leading-tight" style={{ ...serif, fontWeight: 400 }}>
-              Current Vacancy
+              Current Vacancies
             </h2>
-            <p className="text-[#5C5A54] text-sm sm:text-base leading-relaxed max-w-xl">
-              Our current opening is shown here. Open the details, then apply by email or WhatsApp, or submit your
-              updated CV at our Islamabad chambers.
+            <p className="text-[#5C5A54] text-sm sm:text-base leading-relaxed max-w-2xl">
+              Review our Recruitment Campaign 2026/27 notice in full below—click the frame to enlarge or save it—and
+              submit your CV and complete academic record before 20 December, 2026.
             </p>
           </Reveal>
 
-          <VacancyCard vacancy={vacancy} />
+          <RecruitmentPoster />
+
+          <div className="pt-8 border-t border-[rgba(17,17,16,0.10)] space-y-5">
+            <div className="flex items-center gap-2.5">
+              <span className="w-4 h-[1px] bg-[#8B7355]" />
+              <span className="text-[0.62rem] tracking-[0.3em] uppercase text-[#8B7355] font-semibold">
+                Previous Opening
+              </span>
+            </div>
+            <VacancyCard vacancy={vacancy} />
+          </div>
         </div>
       </section>
 
